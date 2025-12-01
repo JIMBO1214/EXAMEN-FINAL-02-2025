@@ -1,0 +1,116 @@
+1. Strategy
+El patrón Strategy se utiliza para cambiar dinámicamente la forma en que un actor se mueve.
+En lugar de tener una única lógica fija de movimiento dentro del actor, la lógica se delega a objetos "estrategia" que pueden intercambiarse en tiempo de ejecución.
+Funcionalidad implementada:
+- Un actor del juego se mueve continuamente siguiendo la estrategia activa.
+- Mediante código se puede cambiar la estrategia para que el movimiento sea en el eje X o en el eje Z.
+Clases utilizadas:
+- ActorMovimiento: Actor que se mueve usando una estrategia.
+- MovimientoStrategy: clase base/interfaz de estrategia de movimiento.
+- MovimientoEnX: estrategia que mueve al actor sobre el eje X.
+- MovimientoEnZ: estrategia que mueve al actor sobre el eje Z.
+Prueba en el juego: colocar un ActorMovimiento en el mapa y configurar la estrategia; al iniciar la partida se observa el desplazamiento según la estrategia seleccionada.
+
+2. State
+El patrón State permite que un actor cambie su comportamiento según su estado interno sin usar grandes sentencias if/else. Cada estado está encapsulado en su propia clase.
+Funcionalidad implementada:
+- Un actor puede estar Quieto, Moviéndose o Saltando.
+- Al cambiar de estado, se modifica el comportamiento (por ejemplo, deja de desplazarse o comienza a saltar).
+Clases utilizadas:
+- ActorConEstados_state: actor que posee y gestiona los estados.
+- EstadoMovimiento_state: interfaz/base común para los estados.
+- EstadoQuieto_state: estado donde el actor permanece inmóvil.
+- EstadoMoviendo_state: estado donde el actor se desplaza.
+- EstadoSaltando_state: estado donde el actor realiza un movimiento de salto.
+Prueba en el juego: colocar un ActorConEstados_state en el mapa y, mediante las teclas configuradas, cambiar el estado para observar las diferencias de comportamiento.
+
+3. Observer (Sistema Día/Noche)
+El patrón Observer se implementa como un sistema de día y noche donde un reloj global cambia de estado cada cierto tiempo y otros actores reaccionan a ese cambio.
+Funcionalidad implementada:
+- Un actor reloj alterna entre "día" y "noche" cada 10 segundos.
+- Una criatura aparece únicamente de noche y desaparece durante el día.
+- Los actores consultan el estado del reloj para actualizar su visibilidad/comportamiento.
+Clases utilizadas:
+- ActorReloj_observer: actor que mantiene el ciclo día/noche y altera su estado cada cierto intervalo.
+- ActorCriatura_observer: actor que reacciona al estado del reloj (visible de noche, oculto de día).
+Prueba en el juego: colocar ActorReloj_observer y ActorCriatura_observer en el mapa; al iniciar el juego se observa cómo la criatura aparece y desaparece según el ciclo día/noche.
+
+4. Command
+El patrón Command encapsula acciones en objetos separados, permitiendo ejecutar movimientos, rotaciones o escalados sin acoplar directamente el código de entrada con el receptor.
+Funcionalidad implementada:
+- Un actor invocador ejecuta distintos comandos sobre otro actor (mover, rotar, escalar).
+- Cada comando representa una acción concreta que puede reutilizarse y extenderse.
+Clases utilizadas:
+- ICommand_command: interfaz base de todos los comandos.
+- MoverCommand_command: comando que traslada al actor.
+- RotarCommand_command: comando que rota al actor.
+- EscalarCommand_command: comando que cambia la escala del actor.
+- ActorInvoker_command: actor que invoca comandos según la entrada del jugador.
+- ActorMovimiento: actor receptor sobre el que actúan los comandos.
+Prueba en el juego: colocar ActorInvoker_command y un ActorMovimiento en el mapa, vincularlos y usar las teclas configuradas para ejecutar los distintos comandos.
+
+5. Factory Method
+El patrón Factory Method define una interfaz para crear objetos, pero permite que las subclases decidan qué tipo de objeto instanciar. En el proyecto se utiliza para crear diferentes tipos de proyectiles.
+Funcionalidad implementada:
+- Un arma puede disparar un proyectil "simple" (esfera pequeña) o un proyectil "especial" (cono u otra forma).
+- El tipo de proyectil que se crea depende de la fábrica seleccionada.
+Clases utilizadas:
+- ProyectilBase_factory: actor base de proyectil.
+- ProyectilFabrica_factory: interfaz/base de la fábrica de proyectiles.
+- FabricaSimple_factory: fábrica que crea proyectiles simples.
+- FabricaEspecial_factory: fábrica que crea proyectiles especiales.
+- Arma_factory: actor arma que llama a la fábrica para instanciar proyectiles y dispararlos.
+Prueba en el juego: colocar un Arma_factory en el mapa; con el botón izquierdo se dispara y con la tecla configurada se cambia la fábrica para alternar entre proyectil normal y especial.
+
+6. Abstract Factory
+El patrón Abstract Factory permite crear familias completas de objetos relacionados sin especificar sus clases concretas. En el proyecto se usa para generar diferentes tipos de enemigos (robots y fantasmas, lentos y rápidos).
+Funcionalidad implementada:
+- Se pueden crear enemigos de distintas familias (Robot, Fantasma) y distintas variantes (Lento, Rápido).
+- Un spawner utiliza la fábrica seleccionada para instanciar la familia de enemigos coherente.
+Clases utilizadas:
+- EnemigoAbstractFactory: base de los enemigos producidos por las fábricas.
+- EnemigoAF_factory: interfaz/base de la fábrica abstracta.
+- FabricaRobot_factory: fábrica que produce enemigos tipo Robot.
+- FabricaFantasma_factory: fábrica que produce enemigos tipo Fantasma.
+- RobotLento_factory y RobotRapido_factory: variantes concretas de robots.
+- FantasmaLento_factory y FantasmaRapido_factory: variantes concretas de fantasmas.
+- EnemySpawner_factory: actor que selecciona una fábrica concreta y crea enemigos en el mundo.
+Prueba en el juego: colocar un EnemySpawner_factory en el mapa y usar las teclas asignadas para seleccionar la fábrica y crear distintos tipos de enemigos.
+
+7. Builder
+El patrón Builder separa la construcción compleja de un objeto de su representación final. Esto permite crear diferentes configuraciones del mismo tipo de objeto paso a paso.
+Funcionalidad implementada:
+- Se construyen enemigos con diferentes parámetros (vida, velocidad, color) usando un director.
+- Existen builders para enemigos "lentos" y "rápidos" que comparten los mismos pasos pero con valores distintos.
+Clases utilizadas:
+- Enemigo_builder: producto final (enemigo construido).
+- EnemyBuilder_builder: interfaz/base de los builders.
+- BuilderLento_builder: builder que configura un enemigo lento.
+- BuilderRapido_builder: builder que configura un enemigo rápido.
+- EnemyDirector_builder: director que orquesta el proceso de construcción utilizando un builder concreto.
+Prueba en el juego: colocar un EnemyDirector_builder en el mapa; al iniciar o mediante teclas se ordena construir enemigos utilizando el builder lento o rápido y se observa la diferencia en sus parámetros.
+
+8. Adapter (estructural extra)
+El patrón Adapter adapta una interfaz existente a otra interfaz esperada por el código cliente. En este proyecto se usa para reutilizar un sistema de movimiento "viejo" basado en métodos separados para X e Y con una interfaz nueva que usa vectores.
+Funcionalidad implementada:
+- Un cubo puede moverse usando un sistema de movimiento nuevo (que recibe un FVector) o usando el sistema viejo a través de un adaptador.
+- Mediante una tecla se cambia entre el sistema nuevo y el sistema adaptado.
+Clases utilizadas:
+- IMovimiento_adapter: interfaz nueva con un método Mover(FVector).
+- MovimientoViejo_adapter: sistema de movimiento antiguo con métodos MoverEnX y MoverEnY.
+- MovimientoNuevo_adapter: implementación directa de IMovimiento_adapter.
+- MovimientoAdapter_adapter: adapta IMovimiento_adapter al sistema viejo (traduce el vector en X/Y).
+- MovimientoObjetivo_adapter: actor (cubo) que realmente se mueve en el mundo.
+- ActorControlador_adapter: actor que lee la entrada del jugador (WASD, tecla R) y llama a la interfaz de movimiento correspondiente.
+Prueba en el juego: colocar MovimientoObjetivo_adapter y ActorControlador_adapter en el mapa, asignar el objetivo en el controlador y usar WASD para mover el cubo; con la tecla configurada se alterna entre sistema nuevo y adaptado.
+
+9. Facade
+El patrón Facade proporciona una interfaz unificada y sencilla para un conjunto de subsistemas más complejos. En el proyecto se aplica para gestionar un sistema de alerta de forma simple.
+Funcionalidad implementada:
+- Al presionar una tecla se activa una alerta: se enciende una luz roja y se muestra un texto de "ALERTA ACTIVADA".
+- Al presionar otra tecla se desactiva la alerta: la luz se apaga y el texto vuelve a "NORMAL".
+Clases utilizadas:
+- LuzAlerta_facade: actor que contiene la esfera visible y la PointLight roja.
+- MensajeAlerta_facade: actor con un componente de texto 3D que muestra el estado de la alerta.
+- GameAlertaFacade_facade: fachada que coordina ambos actores y expone los métodos ActivarAlerta y DesactivarAlerta (asociados a las teclas 8 y 9).
+Prueba en el juego: colocar LuzAlerta_facade, MensajeAlerta_facade y GameAlertaFacade_facade en el mapa; asignar las referencias en el actor fachada y usar las teclas 8 y 9 para activar y desactivar la alerta.
